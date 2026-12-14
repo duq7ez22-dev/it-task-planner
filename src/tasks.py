@@ -6,12 +6,17 @@ def create_task(name, deadline):
     return {
         "name": name,
         "deadline": deadline,
-        "status": "To Do"
+        "status": "Не выполнено"
     }
+
 
 def change_status(task, status):
     """Изменение статуса задания."""
-    if status not in ["To Do", "В работе", "Готово"]:
+    if status not in [
+        "Не выполнено",
+        "Выполнено, ожидает проверки",
+        "Выполнено и проверено"
+    ]:
         raise ValueError("Недопустимый статус")
 
     task["status"] = status
